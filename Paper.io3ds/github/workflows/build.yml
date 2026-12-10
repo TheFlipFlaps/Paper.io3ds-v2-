@@ -1,0 +1,29 @@
+name: Build 3DS Homebrew (.3dsx)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Paper.io 2 3DS
+        run: make
+
+      - name: Upload .3dsx and .smdh artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: paperio2_3ds-homebrew
+          path: |
+            paperio2_3ds.3dsx
+            paperio2_3ds.smdh
